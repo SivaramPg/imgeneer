@@ -1,0 +1,143 @@
+---
+import "@fontsource-variable/gabarito/index.css";
+import "@fontsource-variable/figtree/index.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import { MANAGERS } from "../install.ts";
+import { REPO } from "../site.ts";
+import Icon from "../components/Icon.astro";
+import logo from "../../../assets/logo.png";
+
+interface Props { title: string; description: string; markdown?: string }
+const { title, description, markdown } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const inDocs = Astro.url.pathname.startsWith("/docs");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image:alt" content="imgeneer, with its fox engineer mascot" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline define:vars={{ managers: MANAGERS.map((m) => m.id) }}>
+      // Show the remembered package manager from the first paint.
+      try {
+        const pm = localStorage.getItem("pm");
+        document.documentElement.dataset.pm = managers.includes(pm) ? pm : "npm";
+      } catch {}
+      // Runs before the page is drawn, so the wrong theme never flashes.
+      (() => {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const saved = () => { try { return localStorage.getItem("theme"); } catch { return null; } };
+        const apply = () => {
+          const theme = saved() ?? (system.matches ? "dark" : "light");
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#052830" : "#ffffff";
+          const toggle = document.getElementById("theme");
+          if (toggle) toggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+        };
+        window.toggleTheme = () => {
+          const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          try {
+            // Choosing the system's own theme goes back to following the system.
+            if (next === (system.matches ? "dark" : "light")) localStorage.removeItem("theme");
+            else localStorage.setItem("theme", next);
+          } catch {}
+          apply();
+          document.documentElement.dataset.theme = next;
+        };
+        apply();
+        system.addEventListener("change", apply);
+        addEventListener("storage", apply);
+        addEventListener("DOMContentLoaded", apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="/"><Image src={logo} alt="" width={36} densities={[1, 2, 3]} loading="eager" />imgeneer</a>
+      <nav aria-label="Main">
+        <a href="/docs/start/" aria-current={inDocs ? "true" : undefined}><Icon name="book" />Docs</a>
+        <a href="/llms.txt"><Icon name="file" />llms.txt</a>
+        {REPO && <a href={`https://github.com/${REPO}`}><Icon name="github" />GitHub</a>}
+        <button id="theme" type="button" aria-label="Switch theme" onclick="toggleTheme()"><Icon name="moon" /><Icon name="sun" /></button>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <p>Open source under the MIT license. The artwork on this site was made with imgeneer. Claude, Codex and Cursor are trademarks of their owners, who are not affiliated with this project.</p>
+    </footer>
+    <template id="copy-button"><button type="button"><Icon name="copy" class="when-idle" /><Icon name="check" class="when-copied" /><span>Copy</span></button></template>
+    <script>
+      const template = document.querySelector<HTMLTemplateElement>("#copy-button")!;
+      // Give every code block a copy button.
+      for (const pre of document.querySelectorAll("pre")) {
+        if (pre.dataset.copy === "off") continue;
+        const box = document.createElement("div");
+        box.className = "code";
+        pre.replaceWith(box);
+        const button = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+        const label = button.querySelector("span")!;
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(pre.textContent!.trimEnd());
+            button.dataset.copied = "";
+            label.textContent = "Copied";
+          } catch {
+            label.textContent = "Selected";
+            getSelection()?.selectAllChildren(pre);
+          }
+          setTimeout(() => {
+            delete button.dataset.copied;
+            label.textContent = "Copy";
+          }, 1600);
+        });
+        box.append(pre, button);
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  header { display: flex; align-items: center; justify-content: space-between; padding-block: 1.1rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font: 700 1.35rem/1 var(--display); color: var(--ink); text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 1.5rem; }
+  nav a { display: flex; align-items: center; gap: 0.4rem; color: var(--ink); text-decoration: none; padding-block: 0.5rem; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+  #theme {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; cursor: pointer;
+    font-size: 1.1rem; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 8px;
+  }
+  #theme:hover { background: var(--tint); }
+  /* The icon shows the theme you would switch to. */
+  :global(:root[data-theme="dark"]) #theme > :global(:first-child),
+  :global(:root:not([data-theme="dark"])) #theme > :global(:last-child) { display: none; }
+  @media (max-width: 26rem) { nav { gap: 1rem; } nav a :global(.icon) { display: none; } }
+  footer { margin-top: 6rem; padding-block: 1.75rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+</style>
+<style is:global>
+  .code { position: relative; }
+  .code pre { padding-right: 6.75rem; }
+  @media (max-width: 40rem) { .code:has(.line + .line) pre { padding: 3.25rem 1.25rem 1.1rem; } }
+  .code button {
+    position: absolute; top: 0.95rem; right: 0.75rem; display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; cursor: pointer;
+    font: 550 0.82rem/1.4 var(--body); color: #fdecd2; background: #135260; border: 0; border-radius: 6px;
+  }
+  .code button:hover { background: #1c6575; }
+  .code button:focus-visible { outline-color: #ffa56b; }
+</style>

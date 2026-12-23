@@ -1,0 +1,50 @@
+---
+/** The install command with a package manager picker. The choice is shared by every copy on the site. */
+import { Code } from "astro:components";
+import Icon from "./Icon.astro";
+import { MANAGERS } from "../install.ts";
+import { codeTheme } from "../styles/code-theme.mjs";
+---
+<div class="pm">
+  <label>
+    <select aria-label="Package manager" data-pm-select autocomplete="off">
+      {MANAGERS.map((m) => <option value={m.id}>{m.id}</option>)}
+    </select>
+    <Icon name="caret" />
+  </label>
+  {MANAGERS.map((m) => <div data-for={m.id}><Code code={m.command} lang="bash" theme={codeTheme as never} /></div>)}
+</div>
+
+<style>
+  .pm { position: relative; background: var(--code-bg); border-radius: 10px; }
+  label { position: absolute; z-index: 1; top: 0.7rem; left: 0.75rem; display: block; color: #fdecd2; }
+  select {
+    appearance: none; cursor: pointer; padding: 0.3rem 1.9rem 0.3rem 0.65rem; border: 0; border-radius: 6px;
+    font: 550 0.88rem/1.4 var(--body); color: inherit; background: #135260;
+  }
+  select:hover { background: #1c6575; }
+  select:focus-visible { outline-color: #ffa56b; }
+  option { color: #fdecd2; background: #073540; }
+  label :global(.icon) { position: absolute; right: 0.6rem; top: 50%; translate: 0 -50%; font-size: 0.75rem; pointer-events: none; }
+  .pm :global(pre) { padding: 3.2rem 1.25rem 1.1rem !important; }
+  .pm :global(.code button) { top: 0.7rem; }
+</style>
+
+<script>
+  const selects = () => document.querySelectorAll<HTMLSelectElement>("[data-pm-select]");
+  const show = (id: string) => {
+    document.documentElement.dataset.pm = id;
+    for (const select of selects()) select.value = id;
+  };
+  show(document.documentElement.dataset.pm ?? "npm");
+  for (const select of selects()) {
+    select.addEventListener("change", () => {
+      try { localStorage.setItem("pm", select.value); } catch {}
+      show(select.value);
+    });
+  }
+  // Follow a change made in another tab.
+  addEventListener("storage", (event) => {
+    if (event.key === "pm") show(event.newValue ?? "npm");
+  });
+</script>

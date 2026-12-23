@@ -1,0 +1,56 @@
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #052830);
+  --ink: light-dark(#0a3a45, #fdecd2);
+  --muted: light-dark(#4a6b73, #a9c6ca);
+  --line: light-dark(#d5e3e5, #1d4a54);
+  --tint: light-dark(#eaf4f5, #0b3843);
+  --link: light-dark(#b8460a, #ffa56b);
+  --action: light-dark(#b8460a, #ffa56b);
+  --action-hover: light-dark(#9c3a06, #ffb98b);
+  --on-action: light-dark(#ffffff, #052830);
+  --code-bg: #073540;
+  --code-ink: #fdecd2;
+  --display: "Gabarito Variable", system-ui, sans-serif;
+  --body: "Figtree Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --wide: 70rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; margin: 0; }
+p { text-wrap: pretty; margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+code { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none; }
+:not(pre) > code { background: var(--tint); padding: 0.12em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre {
+  margin: 0; padding: 1.1rem 1.25rem; border-radius: 10px; white-space: pre-wrap !important; overflow-wrap: anywhere;
+  background: var(--code-bg) !important; color: var(--code-ink); font-size: 0.9rem; line-height: 1.65; tab-size: 2;
+}
+pre code { font-size: inherit; }
+.icon { flex: none; vertical-align: -0.2em; }
+.icon.after { margin-left: 0.4em; }
+[data-copied] .when-idle, :not([data-copied]) > .when-copied { display: none; }
+/* Blocks written once per package manager: only the chosen one shows. */
+[data-for] { display: none; }
+:root:not([data-pm]) [data-for="npm"],
+:root[data-pm="npm"] [data-for="npm"],
+:root[data-pm="pnpm"] [data-for="pnpm"],
+:root[data-pm="yarn"] [data-for="yarn"],
+:root[data-pm="bun"] [data-for="bun"] { display: block; }
+.wrap { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--page); padding: 0.5rem 1rem; z-index: 2; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 1.25rem 0.7rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 650; }

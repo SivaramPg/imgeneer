@@ -1,0 +1,97 @@
+---
+import Base from "./Base.astro";
+import Icon from "../components/Icon.astro";
+import Install from "../components/Install.astro";
+import SetupPrompt from "../components/SetupPrompt.astro";
+import { PROMPT_MARKER } from "../setup-prompt.ts";
+import { MANAGERS } from "../install.ts";
+import { DOCS } from "../nav.ts";
+interface Props { slug: string; title: string; description: string }
+const { slug, title, description } = Astro.props;
+const index = DOCS.findIndex((d) => d.slug === slug);
+const next = DOCS[index + 1];
+
+// The docs are plain Markdown, so swap in the install picker and the setup prompt here.
+const content = await Astro.slots.render("default");
+const holds = (block: string, text: string) => block.replace(/<[^>]+>/g, "").trim() === text;
+const parts = content.split(/(<pre[\s\S]*?<\/pre>)/);
+---
+<Base title={`${title} | imgeneer`} description={description} markdown={`/docs/${slug}.md`}>
+  <div class="wrap docs">
+    <nav aria-label="Docs">
+      {DOCS.map((d) => <a href={`/docs/${d.slug}/`} aria-current={d.slug === slug ? "page" : undefined}><Icon name={d.icon} />{d.title}</a>)}
+    </nav>
+    <article>
+      <div class="title">
+        <h1>{title}</h1>
+        <button type="button" data-markdown={`/docs/${slug}.md`} aria-live="polite"><Icon name="markdown" class="when-idle" /><Icon name="check" class="when-copied" /><span>Copy as Markdown</span></button>
+      </div>
+      <p class="lead">{description}</p>
+      {parts.map((part) => (
+        holds(part, MANAGERS[0].command) ? <div class="picker"><Install /></div>
+        : holds(part, PROMPT_MARKER) ? <SetupPrompt />
+        : <Fragment set:html={part} />
+      ))}
+      {next && <p class="end"><a href={`/docs/${next.slug}/`}>Next: {next.title}<Icon name="arrow" class="after" /></a></p>}
+    </article>
+  </div>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-markdown]")!;
+  const label = button.querySelector("span")!;
+  const idle = label.textContent;
+  button.addEventListener("click", async () => {
+    const url = button.dataset.markdown!;
+    try {
+      // Safari allows the copy only if it starts during the click, so pass the pending text.
+      const text = fetch(url).then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.blob();
+      }).then((blob) => new Blob([blob], { type: "text/plain" }));
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
+      button.dataset.copied = "";
+      label.textContent = "Copied";
+      setTimeout(() => {
+        delete button.dataset.copied;
+        label.textContent = idle;
+      }, 1600);
+    } catch {
+      location.href = url; // Show the Markdown so it can be copied by hand.
+    }
+  });
+</script>
+
+<style>
+  .docs { display: grid; grid-template-columns: 15.5rem minmax(0, 46rem); gap: 3.5rem; padding-top: 2.5rem; }
+  nav { display: grid; align-content: start; gap: 0.15rem; position: sticky; top: 1.5rem; align-self: start; margin-left: -0.75rem; }
+  nav :global(.icon) { margin-top: 0.27em; }
+  nav a { display: flex; gap: 0.6rem; align-items: flex-start; color: var(--muted); text-decoration: none; padding: 0.4rem 0.75rem; border-radius: 6px; }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current] { color: var(--ink); background: var(--tint); font-weight: 600; }
+  h1 { font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem); }
+  .lead { font-size: 1.2rem; line-height: 1.5; color: var(--muted); margin-top: 0.9rem; }
+  .title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; }
+  .title button {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 12rem; padding: 0.45rem 0.9rem; cursor: pointer; font: 550 0.95rem/1.4 var(--body);
+    color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .title button:hover { background: var(--tint); }
+  .end { margin-top: 4rem; }
+  article :global(h2) { font-size: 1.65rem; margin-top: 3rem; }
+  article :global(h3) { font-size: 1.2rem; margin-top: 1.75rem; }
+  article :global(:is(p, ul, ol, pre, .scroll, .code)) { margin-top: 1rem; }
+  .picker { margin-top: 1rem; }
+  .picker :global(:is(.code, pre)) { margin-top: 0; }
+  article :global(.code pre) { margin-top: 0; }
+  article :global(:is(ul, ol)) { padding-left: 1.25rem; }
+  article :global(video) { display: block; width: 100%; height: auto; margin-top: 2rem; border-radius: 10px; background: var(--code-bg); }
+  article :global(figure) { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin: 1.5rem 0 0; }
+  article :global(figcaption) { flex: 1 1 14rem; color: var(--muted); }
+  article :global(figcaption strong) { display: block; margin-bottom: 0.3rem; font: 700 1.2rem/1.4 var(--display); color: var(--ink); }
+  article :global(li + li) { margin-top: 0.4rem; }
+  @media (max-width: 52rem) {
+    .docs { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 0.5rem; }
+    nav { position: static; grid-template-columns: 1fr 1fr; margin-inline: -0.75rem; font-size: 0.98rem; }
+  }
+</style>

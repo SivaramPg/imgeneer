@@ -1,0 +1,46 @@
+{
+  "name": "imgeneer",
+  "version": "0.1.0",
+  "description": "Image generation CLI built for agents. GPT Image 2.6 and Nano Banana 3 through OpenRouter.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SivaramPg/imgeneer.git"
+  },
+  "bugs": "https://github.com/SivaramPg/imgeneer/issues",
+  "type": "module",
+  "bin": {
+    "imgeneer": "dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "keywords": [
+    "cli",
+    "image-generation",
+    "ai",
+    "agents",
+    "openrouter",
+    "gpt-image",
+    "nano-banana"
+  ],
+  "scripts": {
+    "build": "tsdown && node scripts/licenses.ts",
+    "dev": "node src/cli.ts",
+    "typecheck": "tsc",
+    "test": "node --test test/*.test.ts",
+    "check:models": "node scripts/check-models.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.9.0",
+    "@types/node": "^22.20.8",
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
+  }
+}

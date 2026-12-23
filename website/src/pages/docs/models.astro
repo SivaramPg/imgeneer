@@ -1,0 +1,37 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import { description, groups, heading, sizingNotes, title } from "../../models-page.ts";
+---
+<Docs slug="models" title={title} description={description}>
+  {groups.map((g) => {
+    const name = heading(g.models.map((m) => m.name));
+    return (
+      <Fragment>
+        <h2>{name}</h2>
+        <ul>{g.models.map((m) => <li><strong>{m.title}</strong> (<code>{m.id}</code>). {m.summary}.</li>)}</ul>
+        <div class="scroll" tabindex="0" role="region" aria-label={`Options for ${name}`}>
+          <table>
+            <thead><tr><th>Option</th><th>What it does</th><th>Default</th></tr></thead>
+            <tbody>{g.rows.map((r) => (
+              <tr><td><code>{r.flag}</code></td><td>{r.text}<span>{r.values}</span></td><td>{r.fallback ?? "Not set"}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </Fragment>
+    );
+  })}
+  <h2>Sizes and file types</h2>
+  <ul>{sizingNotes.map((n) => <li>{n}</li>)}</ul>
+</Docs>
+<style>
+  td:first-child, td:last-child { white-space: nowrap; }
+  td:last-child { color: var(--muted); padding-right: 0; }
+  @media (max-width: 40rem) {
+    thead { position: absolute; clip-path: inset(50%); }
+    tr, td { display: block; }
+    tr { padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+    td { border: 0; padding: 0.15rem 0; }
+    td:last-child::before { content: "Default: "; }
+  }
+  td span { display: block; color: var(--muted); font-size: 0.92rem; }
+</style>

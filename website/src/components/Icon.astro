@@ -1,0 +1,33 @@
+---
+/** Phosphor icons, bold weight, inlined at build time. They sit beside text, so screen readers skip them. */
+import arrow from "@phosphor-icons/core/bold/arrow-right-bold.svg";
+import book from "@phosphor-icons/core/bold/book-open-bold.svg";
+import caret from "@phosphor-icons/core/bold/caret-down-bold.svg";
+import check from "@phosphor-icons/core/bold/check-bold.svg";
+import copy from "@phosphor-icons/core/bold/copy-bold.svg";
+import exit from "@phosphor-icons/core/bold/sign-out-bold.svg";
+import file from "@phosphor-icons/core/bold/file-text-bold.svg";
+import github from "@phosphor-icons/core/bold/github-logo-bold.svg";
+import hand from "@phosphor-icons/core/bold/hand-palm-bold.svg";
+import key from "@phosphor-icons/core/bold/key-bold.svg";
+import lightning from "@phosphor-icons/core/bold/lightning-bold.svg";
+import markdown from "@phosphor-icons/core/bold/markdown-logo-bold.svg";
+import moon from "@phosphor-icons/core/bold/moon-bold.svg";
+import panorama from "@phosphor-icons/core/bold/panorama-bold.svg";
+import robot from "@phosphor-icons/core/bold/robot-bold.svg";
+import rocket from "@phosphor-icons/core/bold/rocket-launch-bold.svg";
+import shield from "@phosphor-icons/core/bold/shield-check-bold.svg";
+import sliders from "@phosphor-icons/core/bold/sliders-horizontal-bold.svg";
+import sun from "@phosphor-icons/core/bold/sun-bold.svg";
+import terminal from "@phosphor-icons/core/bold/terminal-window-bold.svg";
+import text from "@phosphor-icons/core/bold/text-aa-bold.svg";
+
+const icons = {
+  arrow, book, caret, check, copy, exit, file, github, hand, key, lightning, markdown, moon,
+  panorama, robot, rocket, shield, sliders, sun, terminal, text,
+};
+interface Props { name: keyof typeof icons; class?: string }
+const { name, class: extra } = Astro.props;
+const Svg = icons[name];
+---
+<Svg class:list={["icon", extra]} width="1.15em" height="1.15em" aria-hidden="true" focusable="false" />

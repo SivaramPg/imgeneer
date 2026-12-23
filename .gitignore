@@ -1,0 +1,8 @@
+node_modules
+dist
+*.tgz
+.env*
+.DS_Store
+.astro
+samples
+.claude/settings.local.json

@@ -1,0 +1,140 @@
+---
+import { Image } from "astro:assets";
+import { Code } from "astro:components";
+import mascot from "../../../assets/mascot.png";
+import hills from "../../../assets/hills.jpg";
+import banner from "../../../assets/banner.png";
+import Install from "../components/Install.astro";
+import CopyPrompt from "../components/CopyPrompt.astro";
+import Icon from "../components/Icon.astro";
+import Base from "../layouts/Base.astro";
+import { codeTheme } from "../styles/code-theme.mjs";
+import { MODELS, describeValues } from "../../../src/models.ts";
+
+// Prompts stay on one line and wrap to the block, so they never break twice.
+// Real runs, with their real prices and times. The banner's prompt is shortened.
+const runs = [
+  {
+    image: hills, alt: "Layered paper-cut hills at dawn, teal at the edges and orange in the middle",
+    title: "A website background", facts: "nano, $0.0414, 16s",
+    command: `imgeneer gen -m nano -r 21:9 -o hills.jpg \\
+"A wide website background: abstract layered paper-cut hills shaped like brush strokes at dawn, deep teal fading to burnt orange, calm empty space in the center, no text."`,
+  },
+  {
+    image: banner, alt: "The imgeneer banner: the name in teal beside the fox mascot",
+    title: "A banner that keeps the character", facts: "sunburst, $0.0250",
+    command: `imgeneer gen - -m sunburst -r 3:1 -s 2k \\
+--ref mascot.png -o banner.png <<'EOF'
+Wide project banner featuring the exact fox character from the reference image. Large crisp heading that reads exactly "imgeneer" and below it a smaller monospace line that reads exactly "$ imgeneer gen".
+EOF`,
+  },
+];
+const size = (m: (typeof MODELS)[number]) => describeValues(m.options.size!).split("|").filter((v) => v !== "WxH").at(-1)!.toUpperCase();
+const theme = codeTheme as never;
+const modelIcons = { flare: "lightning", sunburst: "text", nano: "panorama" } as const;
+const iconFor = (name: string) => modelIcons[name as keyof typeof modelIcons];
+---
+<Base title="imgeneer: image generation for coding agents" description="A command line tool that lets coding agents generate and edit images with GPT Image 2.6 and Nano Banana 3, through OpenRouter.">
+  <section class="hero wrap">
+    <div class="pitch">
+      <h1>Image generation your agents can run</h1>
+      <p>One command in, one file path out. imgeneer runs GPT Image 2.6 and Nano Banana 3 with your OpenRouter account.</p>
+      <div class="install"><Install /></div>
+      <div class="actions"><CopyPrompt /><a href="/docs/start/">Read the setup guide<Icon name="arrow" class="after" /></a></div>
+    </div>
+    <div class="fox"><Image src={mascot} alt="The imgeneer mascot, a fox in teal overalls holding a paintbrush" width={440} densities={[1, 2]} loading="eager" fetchpriority="high" /></div>
+    <div class="stage">
+      <Code lang="bash" theme={theme} data-copy="off" code={`imgeneer gen - --background transparent -o mascot.png <<'EOF'
+A friendly fox engineer mascot wearing a small tool belt and holding a paintbrush like a wrench. Flat vector style, bold clean shapes, burnt orange and deep teal, full body, centered.
+EOF`} />
+      <p class="result"><code>mascot.png</code><code>flare, $0.0437, 10s</code></p>
+    </div>
+  </section>
+
+  <section class="wrap runs" aria-label="Examples">
+    {runs.map((run) => (
+      <article>
+        <Image src={run.image} alt={run.alt} width={1120} widths={[480, 800, 1120, 1493]} sizes="(min-width: 72rem) 70rem, 92vw" />
+        <div class="caption">
+          <div><h2>{run.title}</h2><p>{run.facts}</p></div>
+          <Code code={run.command} lang="bash" theme={theme} />
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap split">
+    <div>
+      <h2>Built for a caller that can't click</h2>
+      <p>Agents pay for every extra turn, so mistakes in a request are caught before they cost anything.</p>
+      <a href="/docs/agents/">How agents use it<Icon name="arrow" class="after" /></a>
+    </div>
+    <ul>
+      <li><Icon name="terminal" /><strong>Clean output.</strong> stdout holds the saved path and nothing else. Add <code>--json</code> for the cost and generation ID.</li>
+      <li><Icon name="shield" /><strong>Checked before it's sent.</strong> A wrong option, size or file path is an error that lists what is allowed. It never reaches the model.</li>
+      <li><Icon name="hand" /><strong>No surprise prompts.</strong> Without a person at the terminal, it never waits for input or opens a browser.</li>
+      <li><Icon name="exit" /><strong>Exit codes that mean something.</strong> Bad input, login, credits and blocked prompts each have their own.</li>
+    </ul>
+  </section>
+
+  <section class="wrap models">
+    <h2>Three models, each with a job</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Models">
+      <table>
+        <thead><tr><th>Name</th><th>Model</th><th>Good at</th><th>Largest size</th><th>Reference images</th></tr></thead>
+        <tbody>
+          {MODELS.map((m) => (
+            <tr><td class="name">{iconFor(m.name) && <Icon name={iconFor(m.name)} />}<code>{m.name}</code></td><td>{m.title}</td><td>{m.summary}</td><td>{size(m)}</td><td>{m.options.ref?.type === "images" && m.options.ref.max}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <a href="/docs/models/">See every option<Icon name="arrow" class="after" /></a>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 4.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; }
+  h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); column-gap: 2rem; padding-top: 1.5rem; }
+  .pitch { grid-template-columns: minmax(0, 1fr); align-self: center; padding-block: 2rem 3rem; display: grid; gap: 1.4rem; justify-items: start; }
+  .pitch p { font-size: 1.25rem; line-height: 1.5; max-width: 34rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; }
+  .install { width: min(100%, 24rem); }
+  /* The fox stands on the terminal: its feet end 3.2% above the image's lower edge. */
+  .fox { align-self: end; overflow: hidden; }
+  .fox img { margin-bottom: -3.2%; width: 100%; animation: arrive 0.7s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+  @keyframes arrive { from { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .fox img { animation: none; } }
+  .stage { grid-column: 1 / -1; background: var(--code-bg); border-radius: 14px; padding: 0.75rem 0.75rem 1.25rem; }
+  .stage :global(pre) { font-size: clamp(0.82rem, 0.7rem + 0.5vw, 1.05rem); }
+  .result { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-inline: 1.25rem; }
+  .result code { background: none; padding: 0; color: #ffd479; }
+  .result code + code { color: #a9c6ca; }
+  .runs { display: grid; gap: 5rem; margin-top: 6rem; }
+  .runs article > :global(img) { width: 100%; border-radius: 14px; }
+  .caption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.25rem 2.5rem; margin-top: 1.5rem; }
+  .caption :global(pre code) { display: block; max-width: 54ch; }
+  .stage :global(pre code) { display: block; max-width: 68ch; }
+  .caption h2 { font-size: 1.5rem; }
+  .caption p { color: var(--muted); margin-top: 0.4rem; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem 4rem; margin-top: 7rem; }
+  .split > div { display: grid; gap: 1rem; align-content: start; justify-items: start; }
+  .split ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.35rem; }
+  .split li { position: relative; padding-left: 2.6rem; }
+  .split li > :global(.icon) { position: absolute; left: 0; top: 0.05rem; width: 1.6rem; height: 1.6rem; color: var(--link); }
+  .name { white-space: nowrap; }
+  .name :global(.icon) { margin-right: 0.6rem; color: var(--link); }
+  .split li strong { display: block; font: 700 1.2rem/1.4 var(--display); }
+  .models { margin-top: 7rem; display: grid; gap: 1.5rem; justify-items: start; }
+  .models .scroll { width: 100%; }
+  .models table { min-width: 44rem; }
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .pitch { padding-block: 1rem 1.5rem; }
+    .fox { width: min(78%, 20rem); justify-self: center; }
+    .caption, .split { grid-template-columns: minmax(0, 1fr); }
+    .runs { gap: 3.5rem; margin-top: 4rem; }
+    .split, .models { margin-top: 4.5rem; }
+  }
+</style>

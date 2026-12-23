@@ -1,0 +1,45 @@
+---
+import Claude from "../assets/agents/claude.svg";
+import Codex from "../assets/agents/codex.svg";
+import Cursor from "../assets/agents/cursor.svg";
+import Icon from "./Icon.astro";
+import { MANAGERS } from "../install.ts";
+import { setupPrompt } from "../setup-prompt.ts";
+const prompts = Object.fromEntries(MANAGERS.map((m) => [m.id, setupPrompt(Astro.site, m.command)]));
+---
+<button type="button" class="prompt" data-prompts={JSON.stringify(prompts)} aria-live="polite">
+  <span class="logos when-idle" aria-hidden="true">
+    {[Claude, Codex, Cursor].map((Logo) => <Logo width="1.25em" height="1.25em" focusable="false" />)}
+  </span>
+  <Icon name="check" class="when-copied" /><span data-label>Copy agent prompt</span>
+</button>
+
+<style>
+  .prompt {
+    display: flex; align-items: center; justify-content: center; gap: 0.7rem; min-width: 17.25rem; padding: 0.65rem 1.1rem;
+    cursor: pointer; font: 600 1.05rem/1.4 var(--body); color: var(--on-action); background: var(--action); border: 0; border-radius: 8px;
+  }
+  .logos { display: flex; gap: 0.45rem; }
+  .prompt:hover { background: var(--action-hover); }
+</style>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-prompts]")) {
+    const label = button.querySelector("[data-label]")!;
+    const idle = label.textContent;
+    button.addEventListener("click", async () => {
+      const prompts = JSON.parse(button.dataset.prompts!) as Record<string, string>;
+      try {
+        await navigator.clipboard.writeText(prompts[document.documentElement.dataset.pm ?? "npm"] ?? prompts.npm!);
+        button.dataset.copied = "";
+        label.textContent = "Copied";
+        setTimeout(() => {
+          delete button.dataset.copied;
+          label.textContent = idle;
+        }, 1600);
+      } catch {
+        location.href = "/docs/agents/"; // The prompt is on that page to copy by hand.
+      }
+    });
+  }
+</script>
