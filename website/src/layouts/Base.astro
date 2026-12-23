@@ -80,6 +80,7 @@ const inDocs = Astro.url.pathname.startsWith("/docs");
     </header>
     <main id="main"><slot /></main>
     <footer class="wrap">
+      <p class="maker">Made with <Icon name="heart" class="heart" /><span class="sr">love</span> by <a href="https://github.com/SivaramPg">Sivaram P</a></p>
       <p>Open source under the MIT license. The artwork on this site was made with imgeneer. Icons are <a href="https://icon-sets.iconify.design/solar/">Solar</a> by 480 Design, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Claude, Codex and Cursor are trademarks of their owners, who are not affiliated with this project.</p>
     </footer>
     <template id="copy-button"><button type="button"><Icon name="copy" class="when-idle" /><Icon name="check" class="when-copied" /><span>Copy</span></button></template>
@@ -135,6 +136,10 @@ const inDocs = Astro.url.pathname.startsWith("/docs");
   }
   /* The narrowest phones have no room for the name, so only the fox shows. */
   @media (max-width: 23rem) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  .maker { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .maker a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .maker :global(.heart) { margin-inline: 0.15em; color: light-dark(#d6336c, #ff6b95); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   footer { margin-top: 6rem; padding-block: 1.75rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 </style>
 <style is:global>
