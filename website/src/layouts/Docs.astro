@@ -24,7 +24,7 @@ const parts = content.split(/(<pre[\s\S]*?<\/pre>)/);
     <article>
       <div class="title">
         <h1>{title}</h1>
-        <button type="button" data-markdown={`/docs/${slug}.md`} aria-live="polite"><Icon name="markdown" class="when-idle" /><Icon name="check" class="when-copied" /><span>Copy as Markdown</span></button>
+        <button type="button" data-markdown={`/docs/${slug}.md`} aria-live="polite"><Icon name="copy" class="when-idle" /><Icon name="check" class="when-copied" /><span>Copy as Markdown</span></button>
       </div>
       <p class="lead">{description}</p>
       {parts.map((part) => (

@@ -31,7 +31,7 @@ EOF`,
 ];
 const size = (m: (typeof MODELS)[number]) => describeValues(m.options.size!).split("|").filter((v) => v !== "WxH").at(-1)!.toUpperCase();
 const theme = codeTheme as never;
-const modelIcons = { flare: "lightning", sunburst: "text", nano: "panorama" } as const;
+const modelIcons = { flare: "lightning", sunburst: "text", nano: "image" } as const;
 const iconFor = (name: string) => modelIcons[name as keyof typeof modelIcons];
 ---
 <Base title="imgeneer: image generation for coding agents" description="A command line tool that lets coding agents generate and edit images with GPT Image 2.6 and Nano Banana 3, through OpenRouter.">
@@ -72,7 +72,7 @@ EOF`} />
     <ul>
       <li><Icon name="terminal" /><strong>Clean output.</strong> stdout holds the saved path and nothing else. Add <code>--json</code> for the cost and generation ID.</li>
       <li><Icon name="shield" /><strong>Checked before it's sent.</strong> A wrong option, size or file path is an error that lists what is allowed. It never reaches the model.</li>
-      <li><Icon name="hand" /><strong>No surprise prompts.</strong> Without a person at the terminal, it never waits for input or opens a browser.</li>
+      <li><Icon name="quiet" /><strong>No surprise prompts.</strong> Without a person at the terminal, it never waits for input or opens a browser.</li>
       <li><Icon name="exit" /><strong>Exit codes that mean something.</strong> Bad input, login, credits and blocked prompts each have their own.</li>
     </ul>
   </section>
