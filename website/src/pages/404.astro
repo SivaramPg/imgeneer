@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found | imgeneer" description="This page does not exist.">
+  <div class="wrap missing">
+    <h1>There's no page here</h1>
+    <p>The link may be old or mistyped. The docs are a good place to pick up again.</p>
+    <a href="/docs/start/">Go to the docs</a>
+  </div>
+</Base>
+<style>
+  .missing { display: grid; gap: 1.2rem; justify-items: start; padding-block: 4rem 8rem; }
+  h1 { font-size: clamp(2.2rem, 1.6rem + 3vw, 3.5rem); }
+</style>

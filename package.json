@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Image generation CLI built for agents. GPT Image 2.6 and Nano Banana 3 through OpenRouter.",
   "license": "MIT",
+  "homepage": "https://imgeneer.sivaram.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/SivaramPg/imgeneer.git"

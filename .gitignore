@@ -6,3 +6,5 @@ dist
 .astro
 samples
 .claude/settings.local.json
+.cloudflare
+.wrangler

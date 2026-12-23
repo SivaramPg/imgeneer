@@ -2,7 +2,7 @@
 
 # imgeneer
 
-An image generation CLI built for agents, and pleasant for people. It runs GPT Image 2.6 (Sunburst and Flare) and Nano Banana 3 through [OpenRouter](https://openrouter.ai).
+An image generation CLI built for agents, and pleasant for people. It runs GPT Image 2.6 (Sunburst and Flare) and Nano Banana 3 through [OpenRouter](https://openrouter.ai). See the [docs and examples](https://imgeneer.sivaram.dev).
 
 ```bash
 npm install -g imgeneer
