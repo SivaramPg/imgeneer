@@ -72,9 +72,9 @@ const inDocs = Astro.url.pathname.startsWith("/docs");
     <header class="wrap">
       <a class="brand" href="/"><Image src={logo} alt="" width={36} densities={[1, 2, 3]} loading="eager" />imgeneer</a>
       <nav aria-label="Main">
-        <a href="/docs/start/" aria-current={inDocs ? "true" : undefined}><Icon name="book" />Docs</a>
-        <a href="/llms.txt"><Icon name="file" />llms.txt</a>
-        <a href={`https://github.com/${REPO}`}><Icon name="github" />GitHub</a>
+        <a href="/docs/start/" aria-current={inDocs ? "true" : undefined}><Icon name="book" /><span>Docs</span></a>
+        <a href="/llms.txt"><Icon name="file" /><span>llms.txt</span></a>
+        <a href={`https://github.com/${REPO}`}><Icon name="github" /><span>GitHub</span></a>
         <button id="theme" type="button" aria-label="Switch theme" onclick="toggleTheme()"><Icon name="moon" /><Icon name="sun" /></button>
       </nav>
     </header>
@@ -127,7 +127,14 @@ const inDocs = Astro.url.pathname.startsWith("/docs");
   /* The icon shows the theme you would switch to. */
   :global(:root[data-theme="dark"]) #theme > :global(:first-child),
   :global(:root:not([data-theme="dark"])) #theme > :global(:last-child) { display: none; }
-  @media (max-width: 26rem) { nav { gap: 1rem; } nav a :global(.icon) { display: none; } }
+  /* Icons only on phones. The labels stay available to screen readers. */
+  @media (max-width: 34rem) {
+    nav { gap: 0.25rem; }
+    nav a { justify-content: center; width: 2.5rem; height: 2.5rem; font-size: 1.2rem; }
+    nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    nav a[aria-current] { color: var(--link); }
+    #theme { margin-left: 0.4rem; }
+  }
   footer { margin-top: 6rem; padding-block: 1.75rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 </style>
 <style is:global>
