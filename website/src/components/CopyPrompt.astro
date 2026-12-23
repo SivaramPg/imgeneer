@@ -5,7 +5,7 @@ import Cursor from "../assets/agents/cursor.svg";
 import Icon from "./Icon.astro";
 import { MANAGERS } from "../install.ts";
 import { setupPrompt } from "../setup-prompt.ts";
-const prompts = Object.fromEntries(MANAGERS.map((m) => [m.id, setupPrompt(Astro.site, m.command)]));
+const prompts = Object.fromEntries(MANAGERS.map((m) => [m.id, setupPrompt(m.command)]));
 ---
 <button type="button" class="prompt" data-prompts={JSON.stringify(prompts)} aria-live="polite">
   <span class="logos when-idle" aria-hidden="true">

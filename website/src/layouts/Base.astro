@@ -74,7 +74,7 @@ const inDocs = Astro.url.pathname.startsWith("/docs");
       <nav aria-label="Main">
         <a href="/docs/start/" aria-current={inDocs ? "true" : undefined}><Icon name="book" />Docs</a>
         <a href="/llms.txt"><Icon name="file" />llms.txt</a>
-        {REPO && <a href={`https://github.com/${REPO}`}><Icon name="github" />GitHub</a>}
+        <a href={`https://github.com/${REPO}`}><Icon name="github" />GitHub</a>
         <button id="theme" type="button" aria-label="Switch theme" onclick="toggleTheme()"><Icon name="moon" /><Icon name="sun" /></button>
       </nav>
     </header>

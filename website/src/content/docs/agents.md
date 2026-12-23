@@ -13,6 +13,14 @@ SETUP_PROMPT
 
 You complete the browser login yourself, because an agent can't. Without a key, imgeneer exits with code 3 and tells the agent to ask you.
 
+### Add only the skill
+
+If imgeneer is already installed, this teaches your agent to use it:
+
+```bash
+npx skills add SivaramPg/imgeneer
+```
+
 ### Without the skill
 
 If your agent doesn't support skills, add this to its instructions file, such as `AGENTS.md` or `CLAUDE.md`:

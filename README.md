@@ -54,6 +54,15 @@ imgeneer gen "a fox" -s 2k -r 16:9 --dry-run
 
 ## For agents
 
+Add the skill, and your agent will know when and how to use imgeneer:
+
+```bash
+npx skills add SivaramPg/imgeneer
+```
+
+Or copy the [setup prompt](https://imgeneer.sivaram.dev/docs/agents/), which also installs the CLI and checks your login.
+
+
 - stdout holds only the saved paths, one per line. `--json` returns `{files, model, cost, id}`.
 - It never prompts or opens a browser unless a person is at a terminal.
 - Everything is validated before any money is spent, and existing files are never overwritten without `--force`.

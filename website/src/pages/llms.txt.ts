@@ -20,7 +20,7 @@ ${links.join("\n")}
 
 ## Set up
 
-${setupPrompt(site)}
+${setupPrompt()}
 
 ## imgeneer gen --help
 

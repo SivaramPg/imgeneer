@@ -15,5 +15,5 @@ export async function getStaticPaths() {
     params: { slug }, props: { text: `# ${title}\n\n${description}\n\n${body.trim().replace(`\n${npm.command}\n`, `\n${install}\n`)}\n` },
   }));
 }
-export const GET: APIRoute = ({ props, site }) =>
-  new Response(props.text.replace(PROMPT_MARKER, () => setupPrompt(site)), { headers: { "content-type": "text/markdown; charset=utf-8" } });
+export const GET: APIRoute = ({ props }) =>
+  new Response(props.text.replace(PROMPT_MARKER, () => setupPrompt()), { headers: { "content-type": "text/markdown; charset=utf-8" } });

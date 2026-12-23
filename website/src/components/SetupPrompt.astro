@@ -6,5 +6,5 @@ import { setupPrompt } from "../setup-prompt.ts";
 import { codeTheme } from "../styles/code-theme.mjs";
 ---
 {MANAGERS.map((m) => (
-  <div data-for={m.id}><Code code={setupPrompt(Astro.site, m.command)} lang="text" theme={codeTheme as never} /></div>
+  <div data-for={m.id}><Code code={setupPrompt(m.command)} lang="text" theme={codeTheme as never} /></div>
 ))}
