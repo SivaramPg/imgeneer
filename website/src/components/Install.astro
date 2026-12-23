@@ -1,15 +1,25 @@
 ---
 /** The install command with a package manager picker. The choice is shared by every copy on the site. */
 import { Code } from "astro:components";
+import bun from "../assets/managers/bun.svg";
+import npm from "../assets/managers/npm.svg";
+import pnpm from "../assets/managers/pnpm.svg";
+import yarn from "../assets/managers/yarn.svg";
 import Icon from "./Icon.astro";
 import { MANAGERS } from "../install.ts";
 import { codeTheme } from "../styles/code-theme.mjs";
+
+const logos = { npm, pnpm, yarn, bun };
+const managers = MANAGERS.map((m) => ({ ...m, Logo: logos[m.id] }));
+const logo = { width: "1em", height: "1em", "aria-hidden": "true", focusable: "false" } as const;
 ---
 <div class="pm">
   <label>
     <select aria-label="Package manager" data-pm-select autocomplete="off">
-      {MANAGERS.map((m) => <option value={m.id}>{m.id}</option>)}
+      {/* Browsers without styled dropdowns drop the logo here and show the name alone. */}
+      {managers.map(({ id, Logo }) => <option value={id}><Logo {...logo} />{id}</option>)}
     </select>
+    {managers.map(({ id, Logo }) => <span class="chosen" data-for={id}><Logo {...logo} /></span>)}
     <Icon name="caret" />
   </label>
   {MANAGERS.map((m) => <div data-for={m.id}><Code code={m.command} lang="bash" theme={codeTheme as never} /></div>)}
@@ -19,13 +29,27 @@ import { codeTheme } from "../styles/code-theme.mjs";
   .pm { position: relative; background: var(--code-bg); border-radius: 10px; }
   label { position: absolute; z-index: 1; top: 0.7rem; left: 0.75rem; display: block; color: #fdecd2; }
   select {
-    appearance: none; cursor: pointer; padding: 0.3rem 1.9rem 0.3rem 0.65rem; border: 0; border-radius: 6px;
+    appearance: none; cursor: pointer; padding: 0.3rem 1.9rem 0.3rem 2rem; border: 0; border-radius: 6px;
     font: 550 0.88rem/1.4 var(--body); color: inherit; background: #135260;
   }
   select:hover { background: #1c6575; }
   select:focus-visible { outline-color: #ffa56b; }
+  .chosen { position: absolute; left: 0.65rem; top: 50%; translate: 0 -50%; font-size: 1rem; line-height: 0; pointer-events: none; }
   option { color: #fdecd2; background: #073540; }
   label :global(.icon) { position: absolute; right: 0.6rem; top: 50%; translate: 0 -50%; font-size: 0.75rem; pointer-events: none; }
+  @supports (appearance: base-select) {
+    select, select::picker(select) { appearance: base-select; }
+    select::picker-icon { display: none; }
+    select::picker(select) {
+      margin-top: 0.35rem; padding: 0.3rem; border: 1px solid #1c6575; border-radius: 8px;
+      background: #073540; box-shadow: 0 8px 24px rgb(0 20 26 / 0.35);
+    }
+    option { display: flex; align-items: center; gap: 0.55rem; padding: 0.4rem 0.7rem; border-radius: 5px; cursor: pointer; }
+    option :global(svg) { width: 1rem; height: 1rem; }
+    option:hover, option:focus-visible { background: #135260; outline: none; }
+    option:checked { font-weight: 700; }
+    option::checkmark { order: 1; margin-left: auto; padding-left: 0.6rem; }
+  }
   .pm :global(pre) { padding: 3.2rem 1.25rem 1.1rem !important; }
   .pm :global(.code button) { top: 0.7rem; }
 </style>
