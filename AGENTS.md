@@ -73,6 +73,8 @@ npm run build && vhs demo-interactive.tape
 
 The docs quote the time and cost of each run and show its image and a poster frame. Update those too, in `README.md`, `website/src/content/docs/start.md`, `assets/` and `website/public/`.
 
+**Replace a video on the site:** the two recordings and the homepage's launch video play from a public Tigris bucket, because the site's host can't send part of a file and some versions of Safari need that. Uploading is the owner's to do. The tapes write their mp4 files to `/tmp`. Browsers keep a video for an hour, so give a changed one a new name and update its link in `start.md` or `website/src/site.ts`.
+
 ## Release
 
 The npm package, git tag and GitHub release must all come from the same commit.

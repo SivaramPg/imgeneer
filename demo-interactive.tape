@@ -1,8 +1,8 @@
 # Records interactive mode for the README and docs. Run from the repository root:
 #   npm run build && vhs demo-interactive.tape
-# This makes one real image, which costs about $0.04.
+# This makes one real image, which costs about $0.04. The site plays the mp4 from a bucket: see AGENTS.md.
 Output assets/demo-interactive.gif
-Output website/public/demo-interactive.mp4
+Output "/tmp/demo-interactive.mp4"
 
 Set Shell bash
 Set FontFamily "JetBrains Mono"

@@ -3,7 +3,7 @@ title: Get started
 description: Install imgeneer, connect it to OpenRouter and make your first image.
 ---
 
-<video src="/demo.mp4" poster="/demo-poster.webp" controls muted playsinline preload="metadata" width="1200" height="520" aria-label="Terminal recording: listing the models, then generating panda.png in 9 seconds for $0.0435"></video>
+<video src="https://siv-blog-assets.t3.tigrisfiles.io/demo.mp4" poster="/demo-poster.webp" controls muted playsinline preload="metadata" width="1200" height="520" aria-label="Terminal recording: listing the models, then generating panda.png in 9 seconds for $0.0435"></video>
 
 <figure>
 <img src="/panda.webp" alt="A red panda reading a blueprint, in flat vector style" width="280" height="280" loading="lazy">
@@ -40,7 +40,7 @@ imgeneer prints the path of the saved file, followed by the model, cost and time
 
 Prefer to be asked? Run `imgeneer` on its own and answer a few questions. Press Enter to accept a default.
 
-<video src="/demo-interactive.mp4" poster="/demo-interactive-poster.webp" controls muted playsinline preload="metadata" width="1040" height="860" aria-label="Terminal recording: interactive mode asks for a prompt, model, ratio, size, quality, background and file name, then saves otter.png in 9 seconds for $0.0435"></video>
+<video src="https://siv-blog-assets.t3.tigrisfiles.io/demo-interactive.mp4" poster="/demo-interactive-poster.webp" controls muted playsinline preload="metadata" width="1040" height="860" aria-label="Terminal recording: interactive mode asks for a prompt, model, ratio, size, quality, background and file name, then saves otter.png in 9 seconds for $0.0435"></video>
 
 <figure>
 <img src="/otter.webp" alt="An otter astronaut waving, with Earth behind it, in flat vector style" width="280" height="280" loading="lazy">

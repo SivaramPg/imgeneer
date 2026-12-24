@@ -10,6 +10,7 @@ import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import { codeTheme } from "../styles/code-theme.mjs";
 import { MODELS, describeValues } from "../../../src/models.ts";
+import { LAUNCH_VIDEO } from "../site.ts";
 
 // Prompts stay on one line and wrap to the block, so they never break twice.
 // Real runs, with their real prices and times. The banner's prompt is shortened.
@@ -48,6 +49,17 @@ const iconFor = (name: string) => modelIcons[name as keyof typeof modelIcons];
 A friendly fox engineer mascot wearing a small tool belt and holding a paintbrush like a wrench. Flat vector style, bold clean shapes, burnt orange and deep teal, full body, centered.
 EOF`} />
       <p class="result"><code>mascot.png</code><code>flare, $0.0437, 10s</code></p>
+    </div>
+  </section>
+
+  <section class="wrap film" id="film" aria-labelledby="film-title">
+    <div class="screen">
+      <video src={LAUNCH_VIDEO} poster="/launch-poster.webp" controls playsinline preload="none" width="1280" height="720" aria-label="The imgeneer launch video"></video>
+      <button type="button" hidden aria-label="Play the launch video: 57 seconds, with music and no speech"><span><Icon name="play" /></span></button>
+    </div>
+    <div class="caption">
+      <div><h2 id="film-title">See it work</h2><p>57 seconds, with music</p></div>
+      <p>An agent gives a landing page its hero image, one fox is drawn in nine styles, and a bad option costs nothing. Every picture in it was made with imgeneer.</p>
     </div>
   </section>
 
@@ -93,6 +105,20 @@ EOF`} />
   </section>
 </Base>
 
+<script>
+  // One large play button until the video starts, then the browser's own controls. Without scripts, the controls are there from the start.
+  const video = document.querySelector<HTMLVideoElement>(".film video")!;
+  const button = document.querySelector<HTMLButtonElement>(".film button")!;
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    video.controls = true;
+    button.hidden = true;
+    video.focus();
+    video.play();
+  });
+</script>
+
 <style>
   h1 { font-size: clamp(2.6rem, 1.4rem + 5vw, 4.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; }
   h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem); }
@@ -111,6 +137,18 @@ EOF`} />
   .result { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-inline: 1.25rem; }
   .result code { background: none; padding: 0; color: #ffd479; }
   .result code + code { color: #a9c6ca; }
+  .film { margin-top: 6rem; }
+  .screen { position: relative; border-radius: 14px; overflow: hidden; background: var(--code-bg); }
+  .screen video { display: block; width: 100%; height: auto; }
+  .screen button { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+  .screen button[hidden] { display: none; }
+  .screen button:focus-visible { outline-offset: -6px; border-radius: 14px; }
+  .screen span {
+    display: grid; place-items: center; width: clamp(4rem, 10vw, 6.5rem); aspect-ratio: 1; border-radius: 50%;
+    font-size: clamp(1.7rem, 4vw, 2.75rem); color: var(--on-action); background: var(--action); box-shadow: 0 0.6rem 2rem rgb(5 40 48 / 0.45);
+  }
+  .screen button:hover span { background: var(--action-hover); }
+  .film .caption p { text-wrap: pretty; }
   .runs { display: grid; gap: 5rem; margin-top: 6rem; }
   .runs article > :global(img) { width: 100%; border-radius: 14px; }
   .caption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.25rem 2.5rem; margin-top: 1.5rem; }
