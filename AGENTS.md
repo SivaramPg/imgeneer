@@ -76,6 +76,10 @@ The docs quote the time and cost of each run and show its image and a poster fra
 
 **Replace a video on the site:** the two recordings and the homepage's launch video play from a public Tigris bucket, because the site's host can't send part of a file and some versions of Safari need that. Uploading is the owner's to do. The tapes write their mp4 files to `/tmp`. Browsers keep a video for an hour, so give a changed one a new name and update its link in `start.md` or `website/src/site.ts`.
 
+## Pull requests and CI
+
+CI in `.github/workflows/ci.yml` runs the type checks, tests and builds on every push and pull request. Pull requests into `main` must pass it; the owner can push directly. Actions are pinned to a commit, and Dependabot updates them. If you rename a CI job, update the required checks in the `main` ruleset on GitHub too.
+
 ## Release
 
 The npm package, git tag and GitHub release must all come from the same commit.

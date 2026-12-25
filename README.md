@@ -111,6 +111,8 @@ npm run build && vhs demo.tape   # re-record a demo (also demo-interactive.tape)
 
 To add a model, add an entry to [src/models.ts](src/models.ts); help, validation and interactive mode follow from it. To add a provider, implement `Provider` from [src/provider.ts](src/provider.ts) and register it in [src/providers.ts](src/providers.ts).
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request, and [SECURITY.md](SECURITY.md) to report a security problem privately.
+
 ## License
 
 MIT

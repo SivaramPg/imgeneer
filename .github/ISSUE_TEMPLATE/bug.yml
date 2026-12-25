@@ -1,0 +1,26 @@
+name: Bug report
+description: Something didn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Remove API keys and anything private from what you paste. To report a security problem, use [private reporting](https://github.com/SivaramPg/imgeneer/security/advisories/new) instead."
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: bash
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+      description: Include the full error and the exit code.
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: From `imgeneer --version` and `node --version`, plus your operating system
+      placeholder: imgeneer 0.1.0, Node 24.1.0, macOS 27
+    validations: { required: true }

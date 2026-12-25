@@ -1,0 +1,15 @@
+# One pull request a month for each group. Security fixes arrive separately, as soon as they exist.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/", "/website"]
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 } # Skip releases too new to have been looked at by anyone.
+    groups:
+      npm: { patterns: ["*"], update-types: [minor, patch] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }
