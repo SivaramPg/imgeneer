@@ -10,6 +10,8 @@ updates:
     ignore:
       # These follow the oldest Node we support, so newer APIs can't slip in.
       - { dependency-name: "@types/node", update-types: ["version-update:semver-major"] }
+      # The website stays on TypeScript 6 until @astrojs/check supports 7. Remove this then.
+      - { dependency-name: "typescript", update-types: ["version-update:semver-major"] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
