@@ -10,7 +10,7 @@ import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import { codeTheme } from "../styles/code-theme.mjs";
 import { MODELS, describeValues } from "../../../src/models.ts";
-import { LAUNCH_VIDEO } from "../site.ts";
+import { LAUNCH_VIDEO, REPO } from "../site.ts";
 
 // Prompts stay on one line and wrap to the block, so they never break twice.
 // Real runs, with their real prices and times. The banner's prompt is shortened.
@@ -33,9 +33,29 @@ EOF`,
 const size = (m: (typeof MODELS)[number]) => describeValues(m.options.size!).split("|").filter((v) => v !== "WxH").at(-1)!.toUpperCase();
 const theme = codeTheme as never;
 const modelIcons = { flare: "lightning", sunburst: "text", nano: "image" } as const;
+const description = "A command line tool that lets coding agents generate and edit images with GPT Image 2.6 and Nano Banana 3, through OpenRouter.";
+// Tells search engines and agents what this is. The tool is free; OpenRouter bills for the images.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "imgeneer",
+  description,
+  url: Astro.site!.href,
+  image: new URL("/og.png", Astro.site).href,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "macOS, Linux, Windows",
+  softwareRequirements: "Node.js 22.18 or newer, and an OpenRouter account",
+  softwareHelp: new URL("/docs/start/", Astro.site).href,
+  keywords: ["image generation CLI", "image generation for coding agents"],
+  license: "https://opensource.org/license/mit",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  sameAs: [`https://github.com/${REPO}`, "https://www.npmjs.com/package/imgeneer"],
+  author: { "@type": "Person", name: "Sivaram P", url: "https://github.com/SivaramPg" },
+};
 const iconFor = (name: string) => modelIcons[name as keyof typeof modelIcons];
 ---
-<Base title="imgeneer: image generation for coding agents" description="A command line tool that lets coding agents generate and edit images with GPT Image 2.6 and Nano Banana 3, through OpenRouter.">
+<Base markdown="/index.md" jsonLd={jsonLd} title="imgeneer: image generation for coding agents" description={description}>
   <section class="hero wrap">
     <div class="pitch">
       <h1>Image generation your agents can run</h1>

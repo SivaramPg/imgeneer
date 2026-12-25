@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 import { genHelp } from "../../../src/help.ts";
 import { DOCS } from "../nav.ts";
 import { setupPrompt } from "../setup-prompt.ts";
+import { whenToUse } from "../when-to-use.ts";
 import * as models from "../models-page.ts";
 
 export const GET: APIRoute = async ({ site }) => {
@@ -13,10 +14,13 @@ export const GET: APIRoute = async ({ site }) => {
 
 > A command line tool that lets coding agents generate and edit images through OpenRouter.
 
+${whenToUse}
+
 ## Docs
 
 ${links.join("\n")}
 - [Agent skill](${new URL("/SKILL.md", site)}): Instructions for an agent that uses imgeneer.
+- [About](${new URL("/about/", site)}): Who makes imgeneer, where your prompts and key go, and how to report a problem.
 
 ## Set up
 

@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { REPO } from "../site.ts";
+---
+<Base title="About | imgeneer" description="Who makes imgeneer, where your prompts and key go, and how to report a problem.">
+  <article class="wrap about">
+    <h1>About imgeneer</h1>
+    <p class="lead">imgeneer is a personal open source project by <a href="https://github.com/SivaramPg">Sivaram P</a>. The name is image plus engineer.</p>
+
+    <h2>Why it exists</h2>
+    <p>Every project that needed images meant writing another small API wrapper, bringing in another key and teaching the agent how to use it. imgeneer replaces all of that with one command that any coding agent can run. The full story is in <a href="https://blog.sivaramp.com/blog/moving-image-generation-into-one-cli/">the blog post about building it</a>.</p>
+
+    <h2>What it costs</h2>
+    <p>The tool is free, under the MIT license. OpenRouter bills your own account for each image, and you can set a spending limit on the key when you log in.</p>
+
+    <h2>Your prompts, images and key</h2>
+    <ul>
+      <li>imgeneer runs on your computer. It sends your prompt and reference images to <a href="https://openrouter.ai/privacy">OpenRouter</a>, which passes them to the company that runs the model. Their privacy policies apply.</li>
+      <li>Nothing is sent to this project. There is no imgeneer server, account or usage tracking.</li>
+      <li>Your key is saved in a file only your user account can read. <a href="/docs/settings/">See where it's kept and how to delete it</a>.</li>
+      <li>This website has no analytics scripts and sets no cookies. Your browser remembers the theme and package manager you pick. Cloudflare hosts the pages and Tigris hosts the videos, so they handle those requests.</li>
+    </ul>
+
+    <h2>Get in touch</h2>
+    <p>Report a bug or ask a question in <a href={`https://github.com/${REPO}/issues`}>GitHub issues</a>. Issues are public, so never paste your API key into one.</p>
+  </article>
+</Base>
+<style>
+  .about { padding-top: 2.5rem; }
+  .about > * { max-width: 46rem; }
+  h1 { font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem); }
+  h2 { font-size: 1.65rem; margin-top: 3rem; }
+  .lead { font-size: 1.2rem; line-height: 1.5; color: var(--muted); margin-top: 0.9rem; }
+  p, ul { margin-top: 1rem; }
+  ul { padding-left: 1.25rem; }
+  li + li { margin-top: 0.4rem; }
+</style>

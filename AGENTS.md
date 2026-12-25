@@ -21,6 +21,7 @@ Run from `website/`:
 |---|---|
 | `npm run dev` | Serve at http://localhost:4321 |
 | `npx astro check` | Type-check |
+| `npm test` | Build the site, then check its pages and `worker.js` |
 | `npm run deploy` | Build and publish to https://imgeneer.sivaram.dev |
 
 ## Ask first
@@ -91,7 +92,11 @@ Then check the result: install the new version into a temporary folder with `npm
 
 ## Deploy the website
 
-`npm run deploy` uses the Cloudflare CLI (`cf`) and `website/cloudflare.config.ts`, which also manages the domain. Pages can return errors for a few seconds while a deployment spreads, so check again before investigating.
+`npm run deploy` uses the Cloudflare CLI (`cf`) and `website/cloudflare.config.ts`, which also manages the domain. `website/scripts/package.ts` puts the built site and `worker.js` together first. Pages can return errors for a few seconds while a deployment spreads, so check again before investigating.
+
+`website/worker.js` runs only for the homepage and missing pages. It returns Markdown to clients that send `Accept: text/markdown`, and HTML to everyone else. Those requests count toward Cloudflare's daily limit for Workers; all other files are free. The tests use a stand-in for Cloudflare, so check both pages with `curl` after a deploy.
+
+A new page needs a line in `website/src/pages/sitemap.xml.ts`. What agents are told about when to use imgeneer is in `website/src/when-to-use.ts`.
 
 The skill is installed straight from `main` on GitHub, so a pushed change to `skills/imgeneer/SKILL.md` is live at once. Don't describe a feature there before it is on npm.
 

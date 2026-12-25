@@ -6,8 +6,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && cf deploy dist",
-    "check": "astro check"
+    "package": "astro build && node scripts/package.ts",
+    "deploy": "npm run package && cf deploy --prebuilt",
+    "check": "astro check",
+    "test": "npm run package && node --test test/*.test.js"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
