@@ -7,6 +7,9 @@ updates:
     cooldown: { default-days: 7 } # Skip releases too new to have been looked at by anyone.
     groups:
       npm: { patterns: ["*"], update-types: [minor, patch] }
+    ignore:
+      # These follow the oldest Node we support, so newer APIs can't slip in.
+      - { dependency-name: "@types/node", update-types: ["version-update:semver-major"] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
