@@ -23,7 +23,7 @@ import { REPO } from "../site.ts";
     <h2>Analytics on this website</h2>
     <p>The website counts visits, to show which pages are useful. It sets no cookies. Two scripts do this:</p>
     <ul>
-      <li><strong>Varam Analytics</strong>, which I built and run myself. It records the page you visit, the link that brought you, how long you stay, how far you scroll, and whether you click or type, but not what. A random ID links the pages you visit in one browser tab. It is replaced after four hours and goes away when you close the tab.</li>
+      <li><strong>Varam Analytics</strong>, which I built and run myself. It records the page you visit, the link that brought you, how long you stay, how far you scroll, and whether you click or type, but not what. It also stores your country and device details, but not your IP address. A random ID links the pages you visit in one browser tab. It is replaced after four hours and goes away when you close the tab.</li>
       <li><strong>Cloudflare Web Analytics</strong>, which measures visits and loading speed. Cloudflare says it <a href="https://developers.cloudflare.com/web-analytics/about/">doesn't collect visitors' personal data</a>.</li>
     </ul>
     <p>A content blocker can stop both, and the site works the same without them. Your browser also remembers the theme and package manager you pick, and that is never sent anywhere. Cloudflare hosts the pages and Tigris hosts the videos, so they handle those requests.</p>
