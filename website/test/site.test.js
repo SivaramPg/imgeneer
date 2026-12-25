@@ -76,3 +76,13 @@ test("IndexNow gets its key and only pages that changed lately", () => {
   const sitemap = [entry("/new", "2026-12-24"), entry("/old", "2026-12-01"), entry("/undated", "")].join("\n");
   assert.deepEqual(recentPages(sitemap, Date.parse("2026-12-25")), ["https://x.test/new"]);
 });
+
+test("every page loads the production analytics once, and About names it", () => {
+  for (const file of ["index.html", "404.html", "about/index.html", "docs/start/index.html", "docs/models/index.html"]) {
+    const html = read(file);
+    assert.equal(html.split("/scripts/gojo.js").length, 2, file);
+    assert(!html.includes("sukuna.js"), file);
+  }
+  assert.match(read("about/index.html"), /Varam Analytics/);
+  assert.match(read("about/index.html"), /Cloudflare Web Analytics/);
+});

@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { REPO } from "../site.ts";
 ---
-<Base title="About | imgeneer" description="Who makes imgeneer, where your prompts and key go, and how to report a problem.">
+<Base title="About | imgeneer" description="Who makes imgeneer, what this site records, where your prompts and key go, and how to report a problem.">
   <article class="wrap about">
     <h1>About imgeneer</h1>
     <p class="lead">imgeneer is a personal open source project by <a href="https://github.com/SivaramPg">Sivaram P</a>. The name is image plus engineer.</p>
@@ -16,10 +16,17 @@ import { REPO } from "../site.ts";
     <h2>Your prompts, images and key</h2>
     <ul>
       <li>imgeneer runs on your computer. It sends your prompt and reference images to <a href="https://openrouter.ai/privacy">OpenRouter</a>, which passes them to the company that runs the model. Their privacy policies apply.</li>
-      <li>Nothing is sent to this project. There is no imgeneer server, account or usage tracking.</li>
+      <li>Nothing is sent to this project. The command line tool has no server, account or usage tracking.</li>
       <li>Your key is saved in a file only your user account can read. <a href="/docs/settings/">See where it's kept and how to delete it</a>.</li>
-      <li>This website has no analytics scripts and sets no cookies. Your browser remembers the theme and package manager you pick. Cloudflare hosts the pages and Tigris hosts the videos, so they handle those requests.</li>
     </ul>
+
+    <h2>Analytics on this website</h2>
+    <p>The website counts visits, to show which pages are useful. It sets no cookies. Two scripts do this:</p>
+    <ul>
+      <li><strong>Varam Analytics</strong>, which I built and run myself. It records the page you visit, the link that brought you, how long you stay, how far you scroll, and whether you click or type, but not what. A random ID links the pages you visit in one browser tab. It is replaced after four hours and goes away when you close the tab.</li>
+      <li><strong>Cloudflare Web Analytics</strong>, which measures visits and loading speed. Cloudflare says it <a href="https://developers.cloudflare.com/web-analytics/about/">doesn't collect visitors' personal data</a>.</li>
+    </ul>
+    <p>A content blocker can stop both, and the site works the same without them. Your browser also remembers the theme and package manager you pick, and that is never sent anywhere. Cloudflare hosts the pages and Tigris hosts the videos, so they handle those requests.</p>
 
     <h2>Get in touch</h2>
     <p>Report a bug or ask a question in <a href={`https://github.com/${REPO}/issues`}>GitHub issues</a>. Issues are public, so never paste your API key into one.</p>
