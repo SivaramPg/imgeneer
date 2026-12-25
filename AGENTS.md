@@ -98,6 +98,8 @@ Then check the result: install the new version into a temporary folder with `npm
 
 A new page needs a line in `website/src/pages/sitemap.xml.ts`. What agents are told about when to use imgeneer is in `website/src/when-to-use.ts`.
 
+After a deploy, `website/scripts/indexnow.ts` tells Bing and other IndexNow search engines about pages changed in the last 7 days. The dates come from git, so commit content before deploying. Its key is public, and must match the `.txt` file in `website/public`.
+
 The skill is installed straight from `main` on GitHub, so a pushed change to `skills/imgeneer/SKILL.md` is live at once. Don't describe a feature there before it is on npm.
 
 ## Writing

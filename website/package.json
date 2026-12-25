@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "package": "astro build && node scripts/package.ts",
-    "deploy": "npm run package && cf deploy --prebuilt",
+    "deploy": "npm run package && cf deploy --prebuilt && node scripts/indexnow.ts",
     "check": "astro check",
     "test": "npm run package && node --test test/*.test.js"
   },

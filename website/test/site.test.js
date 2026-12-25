@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { KEY, recentPages } from "../scripts/indexnow.ts";
 import worker, { wantsMarkdown } from "../worker.js";
 
 const read = (path) => readFileSync(`dist/${path}`, "utf8");
@@ -67,4 +68,11 @@ test("agents are told when to use it, and every link to this site works", () => 
     assert.match(text, /^## When to use imgeneer$/m);
     for (const [, path] of text.matchAll(/https:\/\/imgeneer\.sivaram\.dev(\/[^)\s]*)/g)) assert(existsSync(`dist/${fileFor(path)}`), path);
   }
+});
+
+test("IndexNow gets its key and only pages that changed lately", () => {
+  assert.equal(read(`${KEY}.txt`), KEY);
+  const entry = (path, date) => `<url><loc>https://x.test${path}</loc>${date && `<lastmod>${date}</lastmod>`}</url>`;
+  const sitemap = [entry("/new", "2026-12-24"), entry("/old", "2026-12-01"), entry("/undated", "")].join("\n");
+  assert.deepEqual(recentPages(sitemap, Date.parse("2026-12-25")), ["https://x.test/new"]);
 });
