@@ -12,7 +12,7 @@
     "test": "npm run package && node --test test/*.test.js"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "astro": "^7.5.3"
